@@ -30,7 +30,8 @@ jobs:
   report:
     name: 見逃しを issue にする
     needs: run
-    if: needs.run.result == 'failure'
+    # failure() がないと、既定の success() が失敗した run の後で report をスキップする。
+    if: ${{ failure() && needs.run.result == 'failure' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
