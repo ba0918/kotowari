@@ -5,6 +5,8 @@ The skills in `agent/skills/` ship under the same tags as kotowari, so changes t
 
 ## [Unreleased]
 
+## [0.8.5] - 2026-11-29
+
 ### Changed
 
 - `kotowari-brainstorm` no longer attaches a recommended answer to every question of a round. It recommends an option only when something it observed in the session shows that option is right (a file read, a command or trial run, a measurement, current documentation, or the person's own words used as stated) and writes what the recommendation rests on. It does not recommend on its own inference: it reads, tries, measures or looks up first, and cost is not a reason to skip that. A question still not settled is asked without a recommendation, with why there is none and what would settle it. A question that confirms the reading of a word shows the brainstorm's reading as an option, not as the recommendation.
@@ -224,7 +226,8 @@ The skills in `agent/skills/` ship under the same tags as kotowari, so changes t
 - Ten Claude Code skills in `agent/skills/`. `kotowari` teaches how to write the IR and decision records, fix findings and place marks. The nine starting with `kotowari-` run the workflow from brainstorm through plan, implementation and review on top of kotowari (optional).
 - Two ways to install: prebuilt binaries on GitHub Releases (Linux x86_64 and macOS arm64, with SHA256), and `cargo install --git https://github.com/ba0918/kotowari --tag kotowari-v0.1.0 kotowari` with the version pinned by tag. Passing the tag to `--pin` of `gh skill install` installs the skills at a pinned version.
 
-[Unreleased]: https://github.com/ba0918/kotowari/compare/kotowari-v0.8.4...HEAD
+[Unreleased]: https://github.com/ba0918/kotowari/compare/kotowari-v0.8.5...HEAD
+[0.8.5]: https://github.com/ba0918/kotowari/compare/kotowari-v0.8.4...kotowari-v0.8.5
 [0.8.4]: https://github.com/ba0918/kotowari/compare/kotowari-v0.8.3...kotowari-v0.8.4
 [0.8.3]: https://github.com/ba0918/kotowari/compare/kotowari-v0.8.2...kotowari-v0.8.3
 [0.8.2]: https://github.com/ba0918/kotowari/compare/kotowari-v0.8.1...kotowari-v0.8.2
