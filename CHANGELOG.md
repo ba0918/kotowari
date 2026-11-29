@@ -7,6 +7,7 @@ The skills in `agent/skills/` ship under the same tags as kotowari, so changes t
 
 ### Changed
 
+- `kotowari-brainstorm` no longer attaches a recommended answer to every question of a round. It recommends an option only when something it observed in the session shows that option is right (a file read, a command or trial run, a measurement, current documentation, or the person's own words used as stated) and writes what the recommendation rests on. It does not recommend on its own inference: it reads, tries, measures or looks up first, and cost is not a reason to skip that. A question still not settled is asked without a recommendation, with why there is none and what would settle it. A question that confirms the reading of a word shows the brainstorm's reading as an option, not as the recommendation.
 - `kotowari-brainstorm` says what the usage example of an external interface covers: one ordinary use. An edge case the example does not show (which exit code wins when errors coincide, the fine points of which input counts as an error) is not asked and is written in the list of what was decided without asking.
 
 ## [0.8.4] - 2026-11-28

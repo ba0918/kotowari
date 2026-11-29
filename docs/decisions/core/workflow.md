@@ -160,6 +160,41 @@ This standard is applied to the brainstorm. It is not applied to a small task ko
 - C-core-flow-16 (by reading) The brainstorm skill says that a fact reading answers is read, that what trying answers is tried small and the result written in the background of the question, that a question that is none of the three kinds is decided with grounds, and that one that cannot be judged is asked
 - C-core-flow-19 (by reading) The brainstorm skill says that this standard is applied to the brainstorm, and not to a small task kotowari-iterate runs or to taking in existing code
 
+## A recommendation in a round of the brainstorm is given only when something confirmed in that session shows it, and a question that gets none is asked without a recommendation
+
+Status: implemented
+
+### Problem
+
+The brainstorm skill told the agent to attach a recommended answer to every question in a round. The questions left in a round after the narrowing to three kinds are mostly ones that reading and trying do not settle, so the recommendation on them was often only the agent's reasoning. A recommendation is shown without what it rests on, so the person cannot tell a checked one from a reasoned one, and adopts it.
+
+The user states that in several projects a recommendation resting only on inference was treated as fact, the work went on from it, and everything was rebuilt later. How often this skill produces such a recommendation has not been measured.
+
+### Decision
+
+In a round of the brainstorm, a recommendation is attached to a question only when something confirmed in that session shows that option is right. Something confirmed is: a file that was read, the result of a command, a measurement or a small trial that was run, current documentation that was looked up, and what the user said themselves (the request's text, the records of the request's origin, a line of the user-wide policy document, a reaction to a sample) used as they said it. What the recommendation rests on is written with it.
+
+The agent's own reasoning, what it remembers, a report not checked at its source, a conclusion the agent drew from facts it read, and the agent's reading of what the user's words mean are inference, and no recommendation is given on inference alone. The agent reads, tries, measures or looks up first. That this takes time or money is not a reason to skip the confirmation.
+
+A question still not settled after that (a preference or direction the user has said nothing about, or something the means of that session cannot confirm) is asked without a recommendation, with the options, the reason there is no recommendation, and what would settle it.
+
+A question that confirms the reading of a word shows the agent's reading as one of the options, and does not make it the recommendation.
+
+Which questions are put in a round does not change ([The questions put in a round of the brainstorm are narrowed to three kinds, and the agent running the brainstorm decides the rest](#the-questions-put-in-a-round-of-the-brainstorm-are-narrowed-to-three-kinds-and-the-agent-running-the-brainstorm-decides-the-rest)).
+
+### Rejected options
+
+- Attach a recommendation to every question, as the skill said until now. A recommendation resting only on inference is adopted like a confirmed one.
+- Attach a recommendation resting on inference with a note that it is inference. Once it is shown as the recommendation it is easily adopted whatever the note says. The user decided that nothing is recommended on inference alone.
+- Ask without a recommendation whenever confirming is expensive. Rebuilding after a wrong recommendation costs more than confirming, and the user decided that the cost of confirming is paid.
+
+### Confirmations
+
+- C-core-flow-25 (by reading) The brainstorm skill says that a recommendation is attached only when something confirmed in that session shows that option is right, and that what it rests on is written with it
+- C-core-flow-26 (by reading) The brainstorm skill says that nothing is recommended on inference alone, that the agent reads, tries, measures or looks up first, and that time or money is not a reason to skip that
+- C-core-flow-27 (by reading) The brainstorm skill says that a question still not settled is asked without a recommendation, with the reason there is none and what would settle it
+- C-core-flow-28 (by reading) The brainstorm skill says that a question confirming the reading of a word shows the agent's reading as one of the options and not as the recommendation
+
 ## What the brainstorm decided without asking is shown as a list at approval, written in the body of the commit of the specification, and carried to the implementing side
 
 Status: implemented

@@ -37,7 +37,9 @@ check (`references/findings.md`).
 1. **The person's standing principles.** Read the principles file shared by every project of this
    person before recommending anything: `kotowari/principles.md` under the person's configuration
    directory (`$XDG_CONFIG_HOME` when it is set, else `~/.config`). Recommend nothing that
-   contradicts it without saying which line it contradicts and why. When the file does not exist
+   contradicts it without saying which line it contradicts and why. A line of it used as the
+   person wrote it is grounds for a recommendation (**What a recommendation rests on**); what you
+   extend from a line is your inference. When the file does not exist
    or cannot be read, say so at the start of the first round and go on without it. When the person
    corrects a recommendation because it went against a principle they hold across projects, add
    that correction to the file as one line, in their words, at that moment.
@@ -55,19 +57,53 @@ check (`references/findings.md`).
 Every decision has prerequisites (decisions made before it) and, once made, branches into
 smaller decisions. Work the tree in rounds: collect the questions whose prerequisites are all
 settled and that may be asked (**What goes in a round**); number them; attach a recommended
-answer to each (the person should not have to answer from a blank page outside their expertise);
-present the round; recompute the tree from the answers; repeat.
+answer to each one where something you observed in this session shows which option is right, with
+what it rests on, and ask the others without a recommendation (**What a recommendation rests
+on**); present the round; recompute the tree from the answers; repeat.
 
 ```
 Q1: <question>
 <background: what reading and trying showed>
 
 A. <recommended answer>
+   <what it rests on: what you read, ran or looked up, or the person's own words>
+B. <another option>
+
+Q2: <question>
+<background: what reading and trying showed>
+
+A. <option>
+B. <option>
+No recommendation: <why nothing observed picks one; what would settle it>
 ```
 
 A question left unanswered is not decided: its recommendation is **not** adopted, it stays an
 implicit assumption, and it is asked again next round. Finish only when every branch is
 walked and no implicit assumption remains.
+
+### What a recommendation rests on
+
+A recommendation saves the person from answering from a blank page outside their expertise. One
+that rests only on your reasoning reads the same as a checked one, gets adopted as fact, and what
+is built on it is rebuilt when it turns out wrong.
+
+- Recommend an option only when something observed in this session shows that this option is
+  right: a file you read, a command you ran, a measurement, a small throwaway trial, current
+  documentation you looked up, or the person's own words used as they stated them (the request,
+  the records of its origin, a line of the principles file, their reaction to a sample). Under the
+  recommendation, write what it rests on.
+- Your own reasoning, what you remember, a report you did not check at its source, a conclusion
+  you drew from related facts you read, and your reading of what the person's words mean are
+  inference. Do not recommend on inference alone. First do what would settle it: read, try small,
+  measure, look up, and then recommend with what you found as the grounds. That this costs time or
+  money is not a reason to skip it, and "not tried yet" is not a reason when you can try it.
+- A question still not settled after that — a preference or a direction the person has said
+  nothing about, or something this session has no means to check — is asked without a
+  recommendation: give the options, why nothing observed picks one, and what would settle it (the
+  person's own answer, or what to read, try or measure and which means is missing).
+
+Asking without a recommendation is for what is left after checking, not a way around checking,
+and not a reason to put more questions in a round: what goes in a round is unchanged.
 
 ### What goes in a round
 
@@ -133,8 +169,9 @@ that a test carries it.
 ### Terms and concrete cases
 
 When a word can be read two ways and its reading is one of the kinds **What goes in a round**
-names, ask "does *X* mean this?" with your reading as the recommended answer, in the normal round;
-otherwise decide the reading as that section says. A settled definition used by several decisions goes into
+names, ask "does *X* mean this?" in the normal round, with your reading as one of the options and
+no recommendation: it is your reading of the person's words, so quote the words, and their answer
+settles it. Otherwise decide the reading as that section says. A settled definition used by several decisions goes into
 the decision that settled it, and the others link to it; the meaning of a term goes into the
 project's glossary.
 
