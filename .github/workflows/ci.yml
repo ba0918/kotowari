@@ -41,14 +41,14 @@ jobs:
         run: scripts/gates.sh
       # ビルド済みの cargo-deny を入れる。ソースから入れると数分かかる
       - name: Install cargo-deny
-        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-deny@${{ env.CARGO_DENY_VERSION }}
       - name: Check dependency licences and advisories
         run: scripts/deps.sh
       # ビルド済みの cargo-about を入れる
       - name: Install cargo-about
-        uses: taiki-e/install-action@893d6ee8d714b6c7dfe2bcd94e5759e9a7958a7e # v2.90.10
+        uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-about@${{ env.CARGO_ABOUT_VERSION }}
       - name: Check that the third-party licence list can be generated for every released binary
